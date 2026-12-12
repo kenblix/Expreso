@@ -98,6 +98,11 @@ function updateBindings() {
     el.textContent = v;
     el.classList.toggle('tbc-inline', isPlaceholder(v));
   });
+  $$('[data-map-link]').forEach(el => {
+  el.href = CONFIG.mapLink || '#';
+  el.target = '_blank';
+  el.rel = 'noopener noreferrer';
+  });
   $$('[data-wa]').forEach(a => {
     if (waReady()) { a.href = waUrl(a.dataset.waMsg || 'Hello EXPRESO'); a.target = '_blank'; a.rel = 'noopener'; }
     else { a.href = '#'; a.removeAttribute('target'); }

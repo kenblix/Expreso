@@ -1696,6 +1696,39 @@ a.foot-row:hover {
   color: var(--muted);
 }
 
+.foot-row a {
+  color: #D2352F;
+  text-decoration: underline;
+  text-decoration-color: rgba(210, 53, 47, 0.5);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.foot-row a:hover {
+  color: #A8201C;
+  text-decoration-color: currentColor;
+}
+
+/* Social link hover effect */
+.foot-col a[data-social] {
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.foot-col a[data-social] svg {
+  transition: filter 0.25s ease, transform 0.25s ease;
+}
+
+.foot-col a[data-social]:hover {
+  color: #D2352F;
+  transform: translateX(4px);
+}
+
+.foot-col a[data-social]:hover svg {
+  filter: drop-shadow(0 0 5px rgba(210, 53, 47, 0.65));
+  transform: scale(1.12);
+}
+
 /* 14 OVERLAYS: WhatsApp button, modal, lightbox, toast -------------------- */
 .wa-float {
   position: fixed;

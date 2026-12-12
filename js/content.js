@@ -19,13 +19,14 @@ const CONFIG = {
   phoneTel: '+919163968140',
   email: 'ritenterprise.ev@gmail.com',
   address: 'Moubesia, Uluberia, Howrah, Maubesia, West Bengal, India, Pin: 711215',
-  instagram: '',                       // full URL, e.g. https://instagram.com/yourhandle
-  facebook: '',                        // full URL
+  mapLink: 'https://maps.app.goo.gl/PPAi8zKh5y2uNBPBA',
+  instagram: 'https://www.facebook.com/EXPRESO.Official?mibextid=wwXIfr&rdid=1uFfw0JvglQKV8RH&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F18uhQomXqj%2F%3Fmibextid%3DwwXIfr',                       // full URL, e.g. https://instagram.com/yourhandle
+  facebook: 'https://www.facebook.com/EXPRESO.Official?mibextid=wwXIfr&rdid=1uFfw0JvglQKV8RH&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F18uhQomXqj%2F%3Fmibextid%3DwwXIfr',                        // full URL
 
   /* Optional. Paste a form-handling URL (Formspree, Getform, your own API...)
      and enquiry forms will POST their fields there as JSON. Leave empty and
      visitors get their enquiry ready to send by WhatsApp or email instead. */
-  formEndpoint: '',
+  formEndpoint: 'https://formspree.io/f/moeweggy',
 
   images: {
     /* main vehicle photos (transparent cut-outs) */
@@ -40,7 +41,7 @@ const CONFIG = {
     /* spare part photos (per model; passenger photos to be added) */
     cargoPartController: 'assets/partController.webp',
     cargoPartRims: 'assets/partRims.webp',
-    cargoPartMotor: 'assets/partMotor.png',
+    cargoPartMotor: 'assets/partMotor.webp',
     cargoPartDifferential: 'assets/partDifferential.webp',
     cargoPartSuspension: 'assets/partSuspension.webp',
     cargoPartLeafSprings: 'assets/partLeafSprings.webp',
@@ -90,7 +91,7 @@ const MODELS = {
 
     overview: [
       'The Standard Passenger Electric Rickshaw is designed for everyday passenger transportation, offering a practical solution for local routes and continuous travel.',
-      'Powered by a 1,000 W electric motor and equipped with seating for up to 5 passengers, it brings together essential performance, passenger capacity and functional design for daily operation.',
+      'Powered by a 1,250 W electric motor and equipped with seating for up to 5 passengers, it brings together essential performance, passenger capacity and functional design for daily operation.',
       'Assembled by RIT Enterprise under the EXPRESO brand, this model is suited to individual operators, local transport businesses and fleet buyers.'
     ],
     designedFor: [
@@ -111,21 +112,23 @@ const MODELS = {
 
     values: {
       'Seating capacity': '5 passengers',
+      'Ground clearance': '210 mm',
+      'Overall dimensions (L × W × H)': '2795 × 995 × 1790 mm (9.17 × 3.26 × 5.87 ft)',
 
-
-      'Motor power': '1000 W',
+      'Motor power': '1250 W',
       'Controller': '1250 Watt Sine Wave',
       'Top speed': '45 KMPH',
+      'Gradeability': 'Up to 20°',
 
-      'Brakes': 'Drum Breaks',
-      'Suspension': '',
+      'Brakes': 'Drum Brakes',
+      'Suspension': 'Telescopic front & leaf spring rear',
       'Tyres': '3.75 - 12',
       'Body colours': '4 color variants',
 
       'Battery type': 'Lithium-ion / Lead-acid',
-      'Battery capacity': '',
-      'Range per charge': '',
-      'Charging time': '',
+      'Battery capacity': '48/60 V',
+      'Range per charge': '100-120 km',
+      'Charging time': '4-6 hours',
       'Charger': 'SMPS',
 
       'Warranty': '1 Year',
@@ -139,8 +142,8 @@ const MODELS = {
         d: 'Designed to accommodate up to 5 passengers, making it suitable for everyday local transportation and short-distance passenger routes.'
       },
       {
-        t: '1000 W electric motor',
-        d: 'Powered by a 1,000 W electric motor, providing electric drive for regular passenger transportation.'
+        t: '1250 W electric motor',
+        d: 'Powered by a 1,250 W electric motor, providing electric drive for regular passenger transportation.'
       },
       {
         t: '1250 W sine wave controller',
@@ -170,27 +173,27 @@ const MODELS = {
       {
         name: 'Motor',
         image: 'passengerPartMotor',
-        note: '1000W electric drive motor sized for everyday passenger routes.'
+        note: '1250W electric drive motor designed for everyday passenger transportation.'
       },
       {
         name: 'Tyres & rims',
         image: 'passengerPartRims',
-        note: '3.75 - 12 wheel and tyre assembly built for daily passenger operation.'
+        note: '3.75 - 12 wheel and tyre assembly for everyday passenger vehicle operation.'
       },
       {
         name: 'Brakes',
         image: 'passengerPartBrakes',
-        note: 'Drum brake assembly for reliable stopping on local passenger routes.'
+        note: 'Drum brake assembly designed to provide controlled stopping during everyday operation.'
       },
       {
-        name: 'Suspension',
+        name: 'Front suspension',
         image: 'passengerPartSuspension',
-        note: ''
+        note: 'Telescopic front suspension system designed to absorb road irregularities and improve ride comfort.'
       },
       {
-        name: 'Differential',
+        name: 'Rear leaf springs',
         image: 'passengerPartDifferential',
-        note: ''
+        note: 'Leaf spring rear suspension system designed to support the vehicle and absorb road impacts.'
       }
     ]
   },
@@ -259,7 +262,7 @@ const MODELS = {
       'Tyres': '500-12 (front and rear)',
       'Body colours': '4 colour variants',
 
-      'Battery type': 'Lithium / Lead-acid',
+      'Battery type': 'Lithium-ion / Lead-acid',
       'Battery voltage': '60 V / 72 V compatible',
       'Battery capacity': '60/72 V',
       'Range per charge': '100 – 120 km',
@@ -272,7 +275,7 @@ const MODELS = {
       'Electrical protection': 'MCB and power converter',
 
       'Warranty': '1 Year',
-      'Battery warranty': 'Upto 5 Year',
+      'Battery warranty': 'Upto 5 Years',
       'Service support': '6 Months free service'
     },
 
@@ -364,7 +367,7 @@ const FAQS = [
   },
   {
     q: 'How do I contact EXPRESO?',
-    a: 'Phone: <span data-bind="phoneDisplay"></span>. WhatsApp: use the green button on any page. Email: <span data-bind="email"></span>. Shop location: <span data-bind="address"></span>.'
+    a: 'Phone: <span data-bind="phoneDisplay"></span>. WhatsApp: use the green button on any page. Email: <span data-bind="email"></span>. Shop location: <a data-bind="address" data-map-link></a>.'
   },
   {
     q: 'Who is behind EXPRESO?',
@@ -372,10 +375,10 @@ const FAQS = [
   },
   {
     q: 'What does each model cost?',
-    a: '[Pricing to be added]. For current pricing, please send an enquiry.'
+    a: 'For current pricing, please send an enquiry or reach out to us.'
   },
   {
     q: 'What warranty and after-sales support do you offer?',
-    a: '[Warranty and service details to be added]'
+    a: 'EXPRESO vehicles come with a 1-year warranty, battery warranty of up to 5 years, and 6 months of free service support. For more details, please contact us.'
   }
 ];
