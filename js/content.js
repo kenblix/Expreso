@@ -241,7 +241,7 @@ const MODELS = {
       'Payload capacity': '1000 kg',
       'Curb weight': '300 kg',
       'Passenger capacity': '2 persons',
-      'Cargo bed size (L × W)': '1800 × 1300 mm (5.91 × 4.27 ft)',
+      'Cargo bed size (L × W)': '1800 × 1300 mm\n(5.91 × 4.27 ft)',
       'Cargo body type': 'Open body',
       'Overall dimensions (L × W × H)': '3300 × 1380 × 1460 mm (10.83 × 4.53 × 4.79 ft)',
       'Ground clearance': '230 mm',

@@ -182,8 +182,7 @@ function initModels() {
   const step = () => cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
   const scrollToCard = n => track.scrollTo({ left: Math.max(0, Math.min(cards.length - 1, n)) * step(), behavior: RM.matches ? 'auto' : 'smooth' });
   const sync = () => {
-    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-    cur = atEnd ? cards.length - 1 : Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / (step() || 1))));
+    cur = Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / (step() || 1))));
     dotBtns.forEach((d, i) => { d.classList.toggle('is-active', i === cur); if (i === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
     prev.disabled = cur === 0; next.disabled = cur === cards.length - 1;
   };
@@ -416,7 +415,7 @@ function initNav() {
     burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   });
   document.addEventListener('click', e => { if (nav.classList.contains('open') && !e.target.closest('#nav')) closeMenu(); });
-  window.matchMedia('(min-width: 960px)').addEventListener('change', closeMenu);
+  window.matchMedia('(min-width: 900px)').addEventListener('change', closeMenu);
 
   let ticking = false;
   const onScroll = () => {
