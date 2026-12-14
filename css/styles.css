@@ -197,6 +197,22 @@ h3 {
   text-wrap: balance;
 }
 
+h1, h2 {
+  -webkit-text-stroke: 0.4px currentColor;
+}
+
+/* h1, h2, h3{
+  font-family: var(--sans);
+  font-weight: 500;         
+  letter-spacing: -0.03em;   
+  line-height: 1.02;
+} */
+
+/* h1, h2 {
+  font-weight: 600;
+  letter-spacing: -.025em;
+} */
+
 h2 {
   font-size: clamp(2.4rem, 1.3rem + 3.6vw, 4.1rem);
 }
@@ -599,7 +615,8 @@ em {
 }
 
 .hero h1 em {
-  background: linear-gradient(transparent 66%, rgb(243 213 68 / .75) 66% 90%, transparent 90%);
+  /* background: linear-gradient(transparent 66%, rgb(243 213 68 / .75) 66% 90%, transparent 90%); */
+  background: none;
   padding-inline: .04em;
   margin-inline: -.04em;
   -webkit-box-decoration-break: clone;
@@ -3630,4 +3647,39 @@ a.foot-row:hover {
     white-space: normal;
     flex: 1 1 100%;
   }
+}
+
+/* ---- Hero: tablets and phones ---------------------------------------- */
+@media (max-width: 959px) {
+  .hero {
+    min-height: 100vh;          /* fallback for older browsers */
+    min-height: 100svh;         /* fills the visible screen, so no strip peeking */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 84px 0 28px;       /* top clears the fixed nav */
+  }
+
+  /* order: heading, text, IMAGE, TABS, buttons */
+  .hero-stage { order: 3; aspect-ratio: auto; height: clamp(210px, 36svh, 440px); }
+  .hero-tabs  { order: 4; margin: 16px 0 0; }
+  .hero .actions { order: 5; margin-top: 20px; }
+}
+
+/* ---- Hero: phones ----------------------------------------------------- */
+@media (max-width: 639px) {
+  .hero { padding: 76px 0 20px; }
+
+  /* second part of the H1 always sits on its own line */
+  .hero h1 em { display: block; width: fit-content; }
+
+  .hero-stage { height: clamp(190px, 31svh, 320px); }
+  .hero-tabs  { margin-top: 12px; gap: 14px; }
+  .hero .actions { margin-top: 14px; }
+}
+
+@media (max-width: 639px) {
+  .hero-stage { border-radius: 22px; }
+  .hero-stage .ghost { font-size: 20cqw; top: 8%; }   /* smaller, so it doesn't compete */
+  .hero-stage .vehicle { left: 2%; top: 10%; width: 96%; height: 82%; }
 }

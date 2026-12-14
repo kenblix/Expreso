@@ -21,7 +21,7 @@ const CONFIG = {
   address: 'Moubesia, Uluberia, Howrah, Maubesia, West Bengal, India, Pin: 711215',
   mapLink: 'https://maps.app.goo.gl/PPAi8zKh5y2uNBPBA',
   instagram: 'https://www.facebook.com/EXPRESO.Official?mibextid=wwXIfr&rdid=1uFfw0JvglQKV8RH&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F18uhQomXqj%2F%3Fmibextid%3DwwXIfr',                       // full URL, e.g. https://instagram.com/yourhandle
-  facebook: 'https://www.facebook.com/EXPRESO.Official?mibextid=wwXIfr&rdid=1uFfw0JvglQKV8RH&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F18uhQomXqj%2F%3Fmibextid%3DwwXIfr',                        // full URL
+  facebook: 'https://www.instagram.com/rit_enterprise?jplx=MTZlaHhqN3ExZXZjMg%3D%3D&utm_source=qr',                        // full URL
 
   /* Optional. Paste a form-handling URL (Formspree, Getform, your own API...)
      and enquiry forms will POST their fields there as JSON. Leave empty and
@@ -87,7 +87,7 @@ const MODELS = {
     vehicleAlt: 'EXPRESO standard passenger electric rickshaw',
     tint: 'sage',
     colors: ['Red', 'Blue', 'Silver', 'Black'],
-    blurb: 'A practical electric passenger rickshaw designed for everyday local transportation, featuring a 1,000 W motor, seating for 5 passengers and multiple battery options.',
+    blurb: 'A practical electric passenger rickshaw designed for everyday local transportation, featuring a 1,250 W motor, seating for 5 passengers and multiple battery options.',
 
     overview: [
       'The Standard Passenger Electric Rickshaw is designed for everyday passenger transportation, offering a practical solution for local routes and continuous travel.',
