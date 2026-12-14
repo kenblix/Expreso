@@ -3683,3 +3683,13 @@ a.foot-row:hover {
   .hero-stage .ghost { font-size: 20cqw; top: 8%; }   /* smaller, so it doesn't compete */
   .hero-stage .vehicle { left: 2%; top: 10%; width: 96%; height: 82%; }
 }
+
+@media (max-width: 959px) {
+  .hero { --hero-gap: 14px; }
+  .hero .lead { margin-top: var(--hero-gap); }
+  .hero-stage { margin-top: var(--hero-gap); }
+}
+
+@media (max-width: 639px) {
+  .hero { --hero-gap: 10px; }
+}
