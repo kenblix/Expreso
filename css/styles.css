@@ -2484,6 +2484,31 @@ a.foot-row:hover {
   }
 }
 
+@media (max-width: 1280px) {
+  .story-cap {
+    position: static;
+    max-width: none;
+    border-radius: 0;
+    padding: 14px 18px;
+    background: rgb(255 255 255 / .92);
+    border-top: 1px solid var(--line-2);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .story-stage {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .story-imgs {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    height: auto;
+  }
+}
+
 /* tablets and below: menu becomes a sheet, layouts stack */
 @media (max-width: 959px) {
   .links {
@@ -2757,29 +2782,6 @@ a.foot-row:hover {
   .fact {
     margin-top: 12px;
     font-size: .94rem;
-  }
-
-  .story-stage {
-    aspect-ratio: auto;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .story-imgs {
-    position: relative;
-    aspect-ratio: 4 / 3;
-    height: auto;
-  }
-
-  .story-cap {
-    position: static;
-    max-width: none;
-    border-radius: 0;
-    padding: 14px 18px;
-    background: rgb(255 255 255 / .92);
-    border-top: 1px solid var(--line-2);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
 
   .story-steps {
