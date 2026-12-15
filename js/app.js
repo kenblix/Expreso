@@ -14,12 +14,17 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const digits = s => String(s || '').replace(/\D/g, '');
 const RM = window.matchMedia('(prefers-reduced-motion: reduce)');
-const touchOnly = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 const isPlaceholder = v => !v || /X{3,}|\[|your-domain/i.test(v);
 const waReady = () => /^\d{8,15}$/.test(CONFIG.whatsapp);
 const waUrl = msg => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
 const img = key => (CONFIG.images && CONFIG.images[key]) || '';
 const ICON = (id, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+
+function safeHash() {
+  const raw = (location.hash || '').slice(1);
+  if (!raw) return '';
+  try { return decodeURIComponent(raw); } catch (e) { return ''; }
+}
 
 const PAGE = document.body.dataset.page || 'home';
 const IS_DETAIL = Object.prototype.hasOwnProperty.call(MODELS, PAGE);
@@ -99,9 +104,9 @@ function updateBindings() {
     el.classList.toggle('tbc-inline', isPlaceholder(v));
   });
   $$('[data-map-link]').forEach(el => {
-  el.href = CONFIG.mapLink || '#';
-  el.target = '_blank';
-  el.rel = 'noopener noreferrer';
+    el.href = CONFIG.mapLink || '#';
+    el.target = '_blank';
+    el.rel = 'noopener noreferrer';
   });
   $$('[data-wa]').forEach(a => {
     if (waReady()) { a.href = waUrl(a.dataset.waMsg || 'Hello EXPRESO'); a.target = '_blank'; a.rel = 'noopener'; }
@@ -126,7 +131,7 @@ document.addEventListener('click', e => {
   const go = e.target.closest('[data-go]');
   if (go) {
     e.preventDefault(); closeModal();
-    if (IS_DETAIL) location.href = `index.html#${go.dataset.go}`;
+    if (IS_DETAIL || PAGE === '404') location.href = `index.html#${go.dataset.go}`;
     else { const t = document.getElementById(go.dataset.go); if (t) { t.scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth' }); history.replaceState(null, '', `#${go.dataset.go}`); } }
     return;
   }
@@ -164,7 +169,6 @@ function modelCard(id, n, total) {
       <dl class="specs">
         ${m.keySpecs.map(s => `<div class="spec"><dt>${esc(s)}</dt><dd>${specValue(m, s)}</dd></div>`).join('')}
       </dl>
-      <p class="spec-note"><span class="tbc">TBC</span> marks a figure still to be confirmed.</p>
       <div class="actions">
         <a class="btn btn-primary" href="${id}.html">View Details ${ICON('arrow')}</a>
         <button class="btn btn-ghost" type="button" data-open-enquiry="${m.key}">Enquire Now</button>
@@ -350,24 +354,53 @@ function initDetail() {
   const m = MODELS[PAGE];
   $('#main').innerHTML = detailHTML(PAGE);
 
-  /* colour chips: swap in a colour photo if one exists, otherwise say so */
-  const main = $('#d-main'), soon = $('#d-soon'), label = $('#color-name');
+  /* colour chips: preload colour photo first, then swap without blanking */
+  const main = $('#d-main'), soon = $('#d-soon'), label = $('#color-name'), stage = main.closest('.d-stage');
   const chips = $$('.color-chip');
   const primary = img(m.vehicleImage);
+  let colorReq = 0;
+  const swapMain = (s, alt) => {
+    if (main.getAttribute('src') !== s) {
+      main.src = s;
+      if (!RM.matches && main.animate) main.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'ease-out' });
+    }
+    main.alt = alt;
+  };
+  const showColor = (s, alt) => {
+    if (main.getAttribute('src') === s) {
+      main.alt = alt;
+      if (stage) stage.classList.remove('is-loading');
+      return;
+    }
+    const req = ++colorReq;
+    const pre = new Image();
+    pre.onload = () => {
+      if (req !== colorReq) return;
+      if (stage) stage.classList.remove('is-loading');
+      swapMain(s, alt);
+    };
+    pre.onerror = () => {
+      if (req !== colorReq) return;
+      if (stage) stage.classList.remove('is-loading');
+      toast('Could not load that colour photo. Please try again.');
+    };
+    pre.src = s;
+    if (pre.complete && pre.naturalWidth > 0) {
+      pre.onload = null;
+      pre.onerror = null;
+      if (stage) stage.classList.remove('is-loading');
+      swapMain(s, alt);
+    } else if (stage) {
+      stage.classList.add('is-loading');
+    }
+  };
   const setColor = i => {
     const name = m.colors[i], src = img(`${m.key}Color${i + 1}`);
     chips.forEach((c, k) => c.setAttribute('aria-pressed', String(k === i)));
     label.textContent = name;
-    const show = (s, alt) => {
-      if (main.getAttribute('src') !== s) {
-        main.src = s;
-        if (!RM.matches && main.animate) main.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'ease-out' });
-      }
-      main.alt = alt;
-    };
-    if (src) { show(src, `${m.name} in ${name.toLowerCase()}`); soon.hidden = true; }
+    if (src) { showColor(src, `${m.name} in ${name.toLowerCase()}`); soon.hidden = true; }
     else {
-      show(primary, m.vehicleAlt);
+      showColor(primary, m.vehicleAlt);
       soon.hidden = name === m.photoColor;
       soon.textContent = `Photo of the ${name} variant coming soon.`;
     }
@@ -394,7 +427,8 @@ function initDetail() {
   updateBindings();
   observeReveals();
   /* the page is built after load, so honour a #section in the address now */
-  if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
+  const targetId = safeHash();
+  if (targetId) { const t = document.getElementById(targetId); if (t) t.scrollIntoView(); }
 }
 
 /* 5 NAVIGATION ------------------------------------------------------------ */
@@ -420,7 +454,7 @@ function initNav() {
     burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   });
   document.addEventListener('click', e => { if (nav.classList.contains('open') && !e.target.closest('#nav')) closeMenu(); });
-  window.matchMedia('(min-width: 900px)').addEventListener('change', closeMenu);
+  window.matchMedia('(min-width: 960px)').addEventListener('change', closeMenu);
 
   let ticking = false;
   const onScroll = () => {
@@ -541,6 +575,17 @@ function setFieldError(field, el, msg) {
     m.textContent = msg; el.setAttribute('aria-describedby', m.id);
   } else if (m) { m.remove(); el.removeAttribute('aria-describedby'); }
 }
+function clearFormErrors(form) {
+  if (!form) return;
+  $$('.field.err', form).forEach(f => setFieldError(f, $('input,select,textarea', f), ''));
+}
+function isValidPhone(v) {
+  if (!/^\+?[\d\s().-]+$/.test(v)) return false;
+  const d = digits(v);
+  if (d.length < 10 || d.length > 13) return false;
+  if (/^(\d)\1+$/.test(d) || /^(\d)\1{9}$/.test(d.slice(-10))) return false;
+  return true;
+}
 function validateForm(form) {
   let ok = true, firstBad = null;
   $$('.field', form).forEach(f => {
@@ -549,8 +594,8 @@ function validateForm(form) {
     let msg = '';
     if (el.hasAttribute('data-req') && !v) msg = 'This field is required.';
     else if (v && el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = 'Enter a valid email address.';
-    else if (v && el.type === 'tel' && (digits(v).length < 10 || digits(v).length > 13)) msg = 'Enter a phone number with 10 to 13 digits.';
-    else if (v && el.type === 'number' && Number(v) < 1) msg = 'Enter a quantity of 1 or more.';
+    else if (v && el.type === 'tel' && !isValidPhone(v)) msg = 'Enter a valid phone number (10 to 13 digits).';
+    else if (v && el.type === 'number' && (!/^\d+$/.test(v) || Number(v) < 1 || Number(v) > 100000)) msg = 'Enter a whole number of 1 or more.';
     setFieldError(f, el, msg);
     if (msg) { ok = false; if (!firstBad) firstBad = el; }
   });
@@ -578,17 +623,26 @@ async function submitForm(form) {
   let sent = false;
   if (CONFIG.formEndpoint) {
     const btn = $('[type="submit"]', form);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
     btn.disabled = true; btn.classList.add('is-busy');
     try {
       const res = await fetch(CONFIG.formEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ enquiry: kind, ...Object.fromEntries(rows) })
+        body: JSON.stringify({ enquiry: kind, ...Object.fromEntries(rows) }),
+        signal: controller.signal
       });
       sent = res.ok;
       if (!sent) toast('We could not send that automatically. Please use WhatsApp or email below.');
-    } catch (err) { toast('We could not send that automatically. Please use WhatsApp or email below.'); }
-    btn.disabled = false; btn.classList.remove('is-busy');
+    } catch (err) {
+      toast(err.name === 'AbortError'
+        ? 'The request timed out. Please use WhatsApp or email below.'
+        : 'We could not send that automatically. Please use WhatsApp or email below.');
+    } finally {
+      clearTimeout(timer);
+      btn.disabled = false; btn.classList.remove('is-busy');
+    }
   }
 
   const mail = `mailto:${CONFIG.email}?subject=${encodeURIComponent('EXPRESO ' + kind)}&body=${encodeURIComponent(msg)}`;
@@ -624,7 +678,7 @@ function initForms() {
       const wrap = reset.closest('[data-form-wrap]');
       const form = $('form', wrap);
       form.reset(); form.hidden = false; $('[data-result]', wrap).hidden = true;
-      $$('.field.err', form).forEach(f => setFieldError(f, $('input,select,textarea', f), ''));
+      clearFormErrors(form);
       const first = $('input,select,textarea', form); if (first) first.focus({ preventScroll: true });
     }
     const pre = e.target.closest('[data-prefill-type]');
@@ -656,8 +710,7 @@ function initFaq() {
   };
   const qs = $$('.faq-q', list);
   qs.forEach(b => b.addEventListener('click', () => toggle(b)));
-  if (qs[0]) toggle(qs[0]);       /* the first two answers start open, as before */
-  // if (qs[1]) toggle(qs[1]);
+  if (qs[0]) toggle(qs[0]);       /* the first answer starts open */
 }
 
 /* 11 MODAL + LIGHTBOX ----------------------------------------------------- */
@@ -667,6 +720,7 @@ function openModal(modelKey) {
   lastFocus = document.activeElement;
   const wrap = $('[data-form-wrap]', modal);
   const form = $('#form-quick');
+  clearFormErrors(form);
   if (form.hidden) { form.reset(); form.hidden = false; $('[data-result]', wrap).hidden = true; }
   $('#q-model').value = MODEL_NAMES[modelKey] || 'Not sure yet';
   modal.hidden = false;
@@ -678,6 +732,7 @@ function openModal(modelKey) {
 function closeModal() {
   const modal = $('#modal');
   if (!modal || modal.hidden) return;
+  clearFormErrors($('#form-quick'));
   modal.classList.remove('show');
   modal.hidden = true;
   document.body.classList.remove('lock');
@@ -753,8 +808,8 @@ function boot() {
   document.documentElement.classList.add('js');
 
   /* old single-page links such as index.html#cargo-loader still work */
-  const legacy = decodeURIComponent((location.hash || '').slice(1));
-  if (!IS_DETAIL && MODELS[legacy]) { location.replace(`${legacy}.html`); return; }
+  const legacy = safeHash();
+  if (!IS_DETAIL && legacy && Object.prototype.hasOwnProperty.call(MODELS, legacy)) { location.replace(`${legacy}.html`); return; }
 
   if (IS_DETAIL) {
     initDetail();
@@ -773,7 +828,7 @@ function boot() {
   observeReveals();
 
   /* sections are laid out by now: land on a #section in the address, if any */
-  if (!IS_DETAIL && location.hash) {
+  if (!IS_DETAIL && legacy) {
     const t = document.getElementById(legacy);
     if (t) requestAnimationFrame(() => t.scrollIntoView());
   }

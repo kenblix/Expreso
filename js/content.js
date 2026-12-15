@@ -18,10 +18,10 @@ const CONFIG = {
   phoneDisplay: '+91 91639 68140',
   phoneTel: '+919163968140',
   email: 'ritenterprise.ev@gmail.com',
-  address: 'Moubesia, Uluberia, Howrah, Maubesia, West Bengal, India, Pin: 711215',
-  mapLink: 'https://maps.app.goo.gl/PPAi8zKh5y2uNBPBA',
-  instagram: 'https://www.facebook.com/EXPRESO.Official?mibextid=wwXIfr&rdid=1uFfw0JvglQKV8RH&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F18uhQomXqj%2F%3Fmibextid%3DwwXIfr',                       // full URL, e.g. https://instagram.com/yourhandle
-  facebook: 'https://www.instagram.com/rit_enterprise?jplx=MTZlaHhqN3ExZXZjMg%3D%3D&utm_source=qr',                        // full URL
+  address: 'Moubesia/Maubesia, Uluberia, Howrah, West Bengal, India, Pin: 711215',
+  mapLink: 'https://www.google.com/maps/place/Expreso+by+Rit+Enterprise/@22.4222613,88.0955697,17z/data=!4m6!3m5!1s0x3a0285f845c9f5df:0xb3f966e20bb19ab!8m2!3d22.4222613!4d88.0955697!16s%2Fg%2F11vzcvr6zw',
+  instagram: 'https://www.instagram.com/rit_enterprise',
+  facebook: 'https://www.facebook.com/EXPRESO.Official',
 
   /* Optional. Paste a form-handling URL (Formspree, Getform, your own API...)
      and enquiry forms will POST their fields there as JSON. Leave empty and
@@ -35,8 +35,8 @@ const CONFIG = {
 
     /* colour-specific photos: same vehicle and angle, one per colour in the
        order listed under `colors` for each model. Leave '' until available. */
-    cargoColor1: '', cargoColor2: '', cargoColor3: '', cargoColor4: '',
-    passengerColor1: '', passengerColor2: '', passengerColor3: '', passengerColor4: '',
+    cargoColor1: 'assets/cargoColor1.webp', cargoColor2: 'assets/cargo.webp', cargoColor3: '', cargoColor4: '',
+    passengerColor1: 'assets/passengerColor1.webp', passengerColor2: 'assets/passengerColor2.webp', passengerColor3: 'assets/passenger.webp', passengerColor4: '',
 
     /* spare part photos (per model; passenger photos to be added) */
     cargoPartController: 'assets/partController.webp',
@@ -69,7 +69,7 @@ const GALLERY_LABELS = {
 /* Swatch colours are only used to draw the little colour dots. */
 const SWATCHES = {
   'Red': '#C93A32', 'Blue': '#2552C4', 'Navy Blue': '#1C2B5E',
-  'Black': '#1C1B19', 'Silver': '#C4C7CB'
+  'Black': '#1C1B19', 'Sea Green': '#008E97'
 };
 
 /* 2 MODELS ---------------------------------------------------------------- */
@@ -86,7 +86,8 @@ const MODELS = {
     vehicleImage: 'passengerVehicle',
     vehicleAlt: 'EXPRESO standard passenger electric rickshaw',
     tint: 'sage',
-    colors: ['Red', 'Blue', 'Silver', 'Black'],
+    colors: ['Red', 'Blue', 'Sea Green', 'Black'],
+    photoColor: 'Red',
     blurb: 'A practical electric passenger rickshaw designed for everyday local transportation, featuring a 1,250 W motor, seating for 5 passengers and multiple battery options.',
 
     overview: [
@@ -117,22 +118,22 @@ const MODELS = {
 
       'Motor power': '1250 W',
       'Controller': '1250 Watt Sine Wave',
-      'Top speed': '45 KMPH',
+      'Top speed': '45 km/h',
       'Gradeability': 'Up to 20°',
 
       'Brakes': 'Drum Brakes',
       'Suspension': 'Telescopic front & leaf spring rear',
       'Tyres': '3.75 - 12',
-      'Body colours': '4 color variants',
+      'Body colours': '4 colour variants',
 
       'Battery type': 'Lithium-ion / Lead-acid',
       'Battery capacity': '48/60 V',
-      'Range per charge': '100-120 km',
+      'Range per charge': '100 - 120 km',
       'Charging time': '4-6 hours',
       'Charger': 'SMPS',
 
       'Warranty': '1 Year',
-      'Battery warranty': 'Upto 5 Years',
+      'Battery warranty': 'Up to 5 Years',
       'Service support': '6 Months free service'
     },
 
@@ -155,7 +156,7 @@ const MODELS = {
       },
       {
         t: 'Four body colour options',
-        d: 'Available in Red, Blue, Silver and Black, offering four colour choices.'
+        d: 'Available in Red, Blue, Sea Green and Black, offering four colour choices.'
       },
       {
         t: 'Warranty and service support',
@@ -208,7 +209,7 @@ const MODELS = {
     vehicleAlt: 'EXPRESO 2.0 electric cargo loader',
     tint: 'sand',
     colors: ['Red', 'Blue', 'Navy Blue', 'Black'],
-    photoColor: 'Blue',        /* the main photo above shows the blue variant */
+    photoColor: 'Red',        /* the main photo above shows the blue variant */
     blurb: 'An electric cargo loader built to carry up to 1,000 kg on local routes, with a 2,000 W sine wave motor and 100 – 120 km of range on a full charge.',
 
     overview: [
@@ -275,7 +276,7 @@ const MODELS = {
       'Electrical protection': 'MCB and power converter',
 
       'Warranty': '1 Year',
-      'Battery warranty': 'Upto 5 Years',
+      'Battery warranty': 'Up to 5 Years',
       'Service support': '6 Months free service'
     },
 
