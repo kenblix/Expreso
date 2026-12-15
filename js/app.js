@@ -233,6 +233,9 @@ function detailHTML(id) {
   }).join('');
 
   const modelParts = Array.isArray(m.parts) ? m.parts : [];
+  /* like the gallery, the spare parts section stays hidden until at least one part photo exists */
+  const partSrc = s => s.image ? (img(s.image) || (s.image.includes('/') ? s.image : '')) : '';
+  const hasParts = modelParts.some(s => partSrc(s));
   const parts = modelParts.length
     ? `<div class="parts">${modelParts.map((s, i) => {
       const src = s.image ? (img(s.image) || (s.image.includes('/') ? s.image : '')) : '';
@@ -255,8 +258,10 @@ function detailHTML(id) {
   }).join('');
   const hasGallery = galleryItems.trim() !== '';
 
-  const sections = [['overview', 'Overview'], ['specifications', 'Specifications'], ['features', 'Features'], ['spare-parts', 'Spare parts']];
+  const sections = [['overview', 'Overview'], ['specifications', 'Specifications'], ['features', 'Features']];
+  if (hasParts) sections.push(['spare-parts', 'Spare parts']);
   if (hasGallery) sections.push(['gallery', 'Gallery']);
+  const galleryNum = String(sections.length).padStart(2, '0');
 
   return `
   <section class="d-hero">
@@ -320,13 +325,13 @@ function detailHTML(id) {
         <div class="features">${features}</div>
       </section>
 
-      <section class="d-sec" id="spare-parts" aria-labelledby="t-parts">
+      ${hasParts ? `<section class="d-sec" id="spare-parts" aria-labelledby="t-parts">
         <header class="d-sec-head rv"><span class="d-sec-n">04</span><h2 id="t-parts">Spare parts</h2></header>
         ${parts}
-      </section>
+      </section>` : ''}
 
       ${hasGallery ? `<section class="d-sec" id="gallery" aria-labelledby="t-gallery">
-        <header class="d-sec-head rv"><span class="d-sec-n">05</span><h2 id="t-gallery">Gallery</h2></header>
+        <header class="d-sec-head rv"><span class="d-sec-n">${galleryNum}</span><h2 id="t-gallery">Gallery</h2></header>
         <div class="gallery">${galleryItems}</div>
       </section>` : ''}
 
