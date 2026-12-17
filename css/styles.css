@@ -3410,6 +3410,13 @@ a.foot-row:hover {
     display: none;
   }
 
+  /* .model-body p {
+    display: none;
+  } */
+
+  .model-body .eyebrow::before {
+    display: none;
+  }
 }
 
 @media (max-width: 400px) {
