@@ -3590,3 +3590,89 @@ a.foot-row:hover {
     font-size: .85rem;
   }
 }
+
+/* ---- Hero (phones): vehicle first, popping out of a short tinted band ---- */
+@media (max-width: 639px) {
+  .hero {
+    padding-top: 74px;
+    overflow-x: clip;
+  }
+
+  .hero-stage {
+    order: 1;
+    margin: 0 calc(var(--gut) * -1);
+    aspect-ratio: 4 / 3;
+    border-radius: 0;
+  }
+
+  /* the slide itself no longer paints or clips: the tint becomes a short band
+     at the bottom, so the vehicle can rise above it */
+  .hero-stage .vslide {
+    background: none;
+    overflow: visible;
+    border-radius: 0;
+  }
+
+  .hero-stage .vslide::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 72%;
+    transform: translateY(-26px);
+    background: radial-gradient(120% 95% at 50% 0%, var(--t1), var(--t2));
+  }
+
+  .hero-stage .vslide::after {
+    bottom: 4%;
+  }
+
+  .hero-stage .ghost {
+    display: none;
+  }
+
+  .hero-stage .vehicle {
+    left: 4%;
+    top: 4%;
+    width: 92%;
+    height: 92%;
+  }
+
+  .hero-tabs {
+    order: 2;
+    margin: 14px 0 0;
+  }
+
+  .hero h1 {
+    order: 3;
+    margin-top: 20px;
+    white-space: nowrap;
+    font-size: min(calc((100vw - 2 * var(--gut)) / 8.7), 3.4rem);
+  }
+
+  .hero h1 em {
+    display: inline;
+    width: auto;
+    font-style: normal;
+  }
+
+  .hero .lead {
+    order: 4;
+  }
+
+  .hero .actions {
+    order: 5;
+  }
+}
+
+/* ---- Hero (phones): stacked, full-width buttons ------------------------ */
+@media (max-width: 639px) {
+  .hero .actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hero .actions .btn {
+    flex: none;
+    width: 100%;
+  }
+}
